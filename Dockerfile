@@ -45,9 +45,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN useradd -u 1000 -U -d /data/maildir -m -s /usr/sbin/nologin vmail
 
 # --- z-push (community-maintained fork) -------------------------------------
-ARG ZPUSH_REF=783db865c674cad12a2a3a8fba765894d320cb3e
+ARG ZPUSH_REF=94c8de2244b11d144f3b5a0eb98c4ae5dc60cca3
 # master is abandoned (last commit 2021) - develop is where all active
-# work happens and what config/zpush/*.php were verified against.COPY patches/ /tmp/patches/
+# work happens and what config/zpush/*.php were verified against.
 COPY patches/ /tmp/patches/
 RUN mkdir -p /tmp/z-push \
     && git -C /tmp/z-push init \

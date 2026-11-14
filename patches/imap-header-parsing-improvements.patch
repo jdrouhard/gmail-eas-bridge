@@ -1,8 +1,8 @@
 diff --git a/src/backend/imap/imap.php b/src/backend/imap/imap.php
-index 15a863ee..553036d9 100644
+index ea6391c1..25728041 100644
 --- a/src/backend/imap/imap.php
 +++ b/src/backend/imap/imap.php
-@@ -1383,9 +1383,14 @@ class BackendIMAP extends BackendDiff implements ISearchProvider {
+@@ -1401,9 +1401,14 @@ class BackendIMAP extends BackendDiff implements ISearchProvider {
              else {
                  $output->messageclass = "IPM.Note";
              }
@@ -20,10 +20,10 @@ index 15a863ee..553036d9 100644
              if (isset($message->headers["thread-topic"])) {
                  $output->threadtopic = $message->headers["thread-topic"];
 diff --git a/src/include/mimeDecode.php b/src/include/mimeDecode.php
-index ff323969..771a3cdb 100644
+index f2ca5d2c..a7f7b8b5 100644
 --- a/src/include/mimeDecode.php
 +++ b/src/include/mimeDecode.php
-@@ -347,9 +347,14 @@ class Mail_mimeDecode
+@@ -368,9 +368,14 @@ class Mail_mimeDecode
                  case 'multipart/relative': //#20431 - android
                  case 'multipart/mixed':
                  case 'application/vnd.wap.multipart.related':
