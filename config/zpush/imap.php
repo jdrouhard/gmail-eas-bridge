@@ -227,7 +227,7 @@ define('IMAP_MEETING_USE_CALDAV', false);
 // SASL AUTH=PLAIN over what the c-client library considers an
 // insecure connection. c-client hardcodes a refusal to use AUTH=PLAIN
 // in that situation ("SECURITY PROBLEM: insecure server advertised
-// AUTH=PLAIN"), regardless of Dovecot's own disable_plaintext_auth
+// AUTH=PLAIN"), regardless of Dovecot's own auth_allow_cleartext
 // setting. Disabling the PLAIN *authenticator* here just makes
 // imap_open() fall back to the plain IMAP LOGIN command instead of
 // SASL AUTH=PLAIN - same credentials over the wire, same lack of

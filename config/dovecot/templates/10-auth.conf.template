@@ -9,12 +9,14 @@
 
 auth_mechanisms = plain login
 
-passdb {
-  driver = static
-  args = password=${ZPUSH_LOCAL_PASSWORD}
+passdb static {
+  password = ${ZPUSH_LOCAL_PASSWORD}
 }
 
-userdb {
-  driver = static
-  args = uid=vmail gid=vmail home=/data/maildir
+userdb static {
+  fields {
+    uid = vmail
+    gid = vmail
+    home = /data/maildir
+  }
 }

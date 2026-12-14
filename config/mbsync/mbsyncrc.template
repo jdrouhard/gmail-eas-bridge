@@ -7,7 +7,7 @@ IMAPAccount gmail
 Host imap.gmail.com
 User ${GMAIL_USER}
 PassCmd "cat /run/secrets/gmail_app_password"
-SSLType IMAPS
+TLSType IMAPS
 CertificateFile /etc/ssl/certs/ca-certificates.crt
 
 IMAPStore gmail-remote

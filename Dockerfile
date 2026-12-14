@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 # Stage 1: build goimapnotify (no prebuilt Debian package exists)
 # ---------------------------------------------------------------------------
-FROM golang:1.23-bookworm AS gobuild
+FROM golang:1.24-trixie AS gobuild
 
 WORKDIR /src
 RUN git clone --depth 1 https://gitlab.com/shackra/goimapnotify.git . \
@@ -12,7 +12,7 @@ RUN git clone --depth 1 https://gitlab.com/shackra/goimapnotify.git . \
 # ---------------------------------------------------------------------------
 # Stage 2: runtime image
 # ---------------------------------------------------------------------------
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \
     TZ=UTC
@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         dovecot-core dovecot-imapd dovecot-submissiond \
         isync \
         nginx-light \
-        php-fpm php-imap php-intl php-xml php-mbstring \
+        php-fpm php-intl php-xml php-mbstring \
         git supervisor gettext-base ca-certificates tzdata gosu passwd cron \
         inotify-tools \
     && rm -rf /var/lib/apt/lists/* \
@@ -45,7 +45,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN useradd -u 1000 -U -d /data/maildir -m -s /usr/sbin/nologin vmail
 
 # --- z-push (community-maintained fork) -------------------------------------
-ARG ZPUSH_REF=94c8de2244b11d144f3b5a0eb98c4ae5dc60cca3
+ARG ZPUSH_REF=64828a9d18999e068313132454c0a834aba309de
 # master is abandoned (last commit 2021) - develop is where all active
 # work happens and what config/zpush/*.php were verified against.
 COPY patches/ /tmp/patches/

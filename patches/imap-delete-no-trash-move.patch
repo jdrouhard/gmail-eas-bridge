@@ -1,8 +1,8 @@
 diff --git a/src/backend/imap/imap.php b/src/backend/imap/imap.php
-index ea6391c1..20253ca9 100644
+index b908194d..f655e608 100644
 --- a/src/backend/imap/imap.php
 +++ b/src/backend/imap/imap.php
-@@ -1838,10 +1838,6 @@ class BackendIMAP extends BackendDiff implements ISearchProvider {
+@@ -1840,10 +1840,6 @@ class BackendIMAP extends BackendDiff implements ISearchProvider {
  
          $imapid = $this->getImapIdFromFolderId($folderid);
          $uid = $this->getUidFromId($folderid, $id);

@@ -1,8 +1,8 @@
 diff --git a/src/backend/imap/imap.php b/src/backend/imap/imap.php
-index ea6391c1..25728041 100644
+index b908194d..40e4930d 100644
 --- a/src/backend/imap/imap.php
 +++ b/src/backend/imap/imap.php
-@@ -1401,9 +1401,14 @@ class BackendIMAP extends BackendDiff implements ISearchProvider {
+@@ -1403,9 +1403,14 @@ class BackendIMAP extends BackendDiff implements ISearchProvider {
              else {
                  $output->messageclass = "IPM.Note";
              }
